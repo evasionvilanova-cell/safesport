@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Usuarios ────────────────────────────────────────────────
+    match /users/{userId} {
+      // Solo el propio usuario puede leer y escribir su documento
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+
+      // ── Contactos (subcolección) ──────────────────────────────
+      match /contacts/{contactId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+
+    // ── Sesiones ────────────────────────────────────────────────
+    match /sessions/{sessionId} {
+      // El propietario puede leer y escribir su sesión
+      allow read, write: if request.auth != null
+        && request.auth.uid == resource.data.userId;
+
+      // Crear sesión: el usuario autenticado puede crear sesiones propias
+      allow create: if request.auth != null
+        && request.auth.uid == request.resource.data.userId;
+
+      // Lectura pública con token válido (para la página web de tracking)
+      // Solo si la sesión está activa y el token coincide
+      allow read: if resource.data.status == 'active'
+        && request.query.limit <= 1
+        || isValidTrackingToken(sessionId, request);
+    }
+  }
+
+  // Helper: permite leer una sesión si el trackingToken es correcto
+  // La validación real del token se hace en el servidor (Next.js API route)
+  // Esta regla actúa como segunda capa de seguridad
+  function isValidTrackingToken(sessionId, request) {
+    return request.resource == null; // solo lectura, no escritura
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "SafeSport",
+    "slug": "safesport",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/images/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1D9E75"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.safesport.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "SafeSport necesita acceso a tu ubicación para compartir tu ruta con tus contactos de confianza durante la actividad.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "SafeSport necesita acceso a tu ubicación en segundo plano para seguir registrando tu ruta aunque cierres la app.",
+        "NSLocationAlwaysUsageDescription": "SafeSport necesita acceso a tu ubicación en segundo plano para el seguimiento continuo durante la actividad."
+      },
+      "googleServicesFile": "./GoogleService-Info.plist"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#1D9E75"
+      },
+      "package": "com.safesport.app",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "VIBRATE",
+        "RECEIVE_BOOT_COMPLETED"
+      ],
+      "googleServicesFile": "./google-services.json"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "SafeSport necesita tu ubicación para compartir tu ruta en tiempo real.",
+          "locationAlwaysPermission": "SafeSport necesita tu ubicación en segundo plano para el seguimiento continuo.",
+          "locationWhenInUsePermission": "SafeSport necesita tu ubicación para la actividad.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      "@react-native-firebase/app",
+      "@react-native-firebase/auth",
+      "expo-secure-store"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "TU_PROJECT_ID_EAS"
+      }
+    }
+  }
+}

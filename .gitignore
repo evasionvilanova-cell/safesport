@@ -1,0 +1,48 @@
+# Dependencias
+node_modules/
+functions/node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+
+# Variables de entorno — NUNCA subir al repo
+.env
+.env.local
+.env.*.local
+
+# Credenciales Firebase — NUNCA subir al repo
+google-services.json
+GoogleService-Info.plist
+**/service-account*.json
+
+# Logs
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.log
+
+# macOS
+.DS_Store
+*.pem
+
+# iOS
+ios/
+*.mobileprovision
+*.p8
+*.p12
+
+# Android
+android/
+*.keystore
+*.jks
+
+# TypeScript
+*.tsbuildinfo
+
+# Tests
+coverage/
+
+# Miscellaneous
+*.orig.*
